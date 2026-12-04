@@ -1,7 +1,7 @@
-// Re-records the website walkthroughs (welcome/media) from the real app.
+// Re-records the website walkthroughs (website/media) from the real app.
 // Usage: python3 -m http.server 8765 (repo root), then:
 //   node tools/record-walkthroughs.cjs /tmp/rec [talk|calm|day|play|bridge]
-// Then encode each raw .webm to welcome/media/<name>.mp4/.webm/.jpg (see DESIGN-SITE.md §7).
+// Then encode each raw .webm to website/media/<name>.mp4/.webm/.jpg (see DESIGN-SITE.md §7).
 // Records walkthroughs of the real LuminAAC app with a visible "finger".
 const {chromium}=require('playwright');
 const OUT=process.argv[2], BASE="http://localhost:8765/", ONLY=process.argv[3];

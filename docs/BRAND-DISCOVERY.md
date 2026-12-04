@@ -6,7 +6,7 @@ November 2026. This report records where the LuminAAC brand lived before it was 
 
 | Source | What it gave us |
 |---|---|
-| Website (`welcome/`, luminaac.org) | The current voice: "No one should have to pay to be heard.", "A voice is a right, not a subscription.", the founder's story |
+| Website (`website/`, luminaac.org) | The current voice: "No one should have to pay to be heard.", "A voice is a right, not a subscription.", the founder's story |
 | App copy (My Voice, the Bridge, `guide.html`) | Plain, calm instructional voice; honesty about limits |
 | README, PRODUCT-SPEC, GO-TO-MARKET, DESIGN, DESIGN-SITE, DESIGN-SYSTEM | Positioning, tiers, visual systems |
 | Family, School & Clinic user guide and Clinician brief (v0.18) | Strong "safety, honesty and limits" language; demo names labelled as invented |

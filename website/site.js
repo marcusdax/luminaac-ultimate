@@ -132,7 +132,7 @@
     cap.textContent = title;
     video.classList.add("is-fading");
     setTimeout(() => {
-      video.poster = `/welcome/media/${name}.jpg`; video.src = `/welcome/media/${name}.${EXT}`; video.setAttribute("aria-label", "Walkthrough of LuminAAC: " + title);
+      video.poster = `/website/media/${name}.jpg`; video.src = `/website/media/${name}.${EXT}`; video.setAttribute("aria-label", "Walkthrough of LuminAAC: " + title);
       video.load(); playIfOk(); video.classList.remove("is-fading");
     }, still ? 0 : 280);
   }

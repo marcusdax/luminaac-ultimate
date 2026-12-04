@@ -1,12 +1,12 @@
 # LuminAAC website design direction: "Daylight prism"
 
-Status: November 2026, built at [`welcome/`](welcome/) (served at `/welcome/`, and at luminaac.org). This replaces the earlier "Night to light" direction (still in git history). The app keeps its own calm direction in [DESIGN.md](DESIGN.md). The website shares the app's body typeface (Atkinson Hyperlegible Next) and its word-class colours, so opening the app still feels like home.
+Status: November 2026, built at [`website/`](website/) (served at `/website/`, and at luminaac.org). This replaces the earlier "Night to light" direction (still in git history). The app keeps its own calm direction in [DESIGN.md](DESIGN.md). The website shares the app's body typeface (Atkinson Hyperlegible Next) and its word-class colours, so opening the app still feels like home.
 
 **The idea.** White light goes into a prism and comes out as every colour. A voice works the same way: one person, every word they need. The site is pure daylight: pearl-white light, refracted rays, glass and a rainbow fringe wherever light bends. Nothing on the page is dark except the ink.
 
 **The message.** No one should have to pay for their voice to be heard. LuminAAC is free for nonverbal people, their families and caregivers, for the full app, forever. The founder's story is told in general terms. The site doesn't use the child's name or family photos.
 
-## 1. The light (`welcome/prism.js`)
+## 1. The light (`website/prism.js`)
 
 One full-screen WebGL fragment shader behind the page:
 - pearl paper, faintly warm at the top and cool at the bottom
@@ -21,7 +21,7 @@ Each section sets the light with `data-hue` (0 to 1 around the colour wheel) and
 
 It renders at roughly half resolution, caps at 30 frames a second, pauses when the tab is hidden, draws one still frame in Still mode or with reduced motion, and falls back to a CSS gradient without WebGL.
 
-## 2. Colour (site-local `--p-*` tokens in `welcome/site.css`)
+## 2. Colour (site-local `--p-*` tokens in `website/site.css`)
 
 The site defines its own colours, so the app's night theme in `tokens.css` can't leak in. `<html data-theme="day">` also turns that theme off.
 
