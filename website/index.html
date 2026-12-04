@@ -1,337 +1,181 @@
 <!doctype html>
-<html lang="en" data-theme="day">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LuminAAC · No one should have to pay to be heard</title>
-  <meta name="description" content="LuminAAC is a free AAC app for nonverbal people and the families and caregivers who love them. The full app, free forever. Works offline, private by default, open source." />
-  <meta name="theme-color" content="#f6f4ef" />
-  <meta property="og:title" content="LuminAAC · No one should have to pay to be heard" />
-  <meta property="og:description" content="A free talking app for people who can't speak yet, and a bridge for everyone who loves them. The full app, free forever." />
-  <meta property="og:image" content="https://luminaac.org/website/media/talk.jpg" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="canonical" href="https://luminaac.org/website/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/tokens.css" />
-  <link rel="stylesheet" href="/brand/brand-tokens.css" />
-  <link rel="stylesheet" href="/website/site.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuminAAC — No one should have to pay to be heard</title>
+<meta name="description" content="LuminAAC is a free talker (AAC app) for nonverbal people. It learns their own signals from the people who love them. Free for families, forever.">
+<meta property="og:title" content="LuminAAC — No one should have to pay to be heard">
+<meta property="og:description" content="LuminAAC is a free talker (AAC app) for nonverbal people. It learns their own signals from the people who love them. Free for families, forever.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Plus+Jakarta+Sans:wght@800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f4ef}
+a{color:#1f63b8}a:hover{color:#14202b}
+a:focus-visible,button:focus-visible{outline:2px solid #14202b;outline-offset:3px;box-shadow:0 0 0 7px rgba(90,52,184,.28)}
+.glass{background:rgba(255,255,255,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.fill{background:linear-gradient(90deg,#b8235f,#b35a00,#1f7a52,#1f63b8,#6a3fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.edge{height:3px;background:linear-gradient(90deg,#e0517f,#ee8b2c,#e8c13a,#3fb98a,#3d8fe0,#8b6fe0)}
+.btn:hover{box-shadow:0 0 0 4px rgba(232,193,58,.35),0 8px 28px rgba(139,111,224,.35)}
+</style>
 </head>
 <body>
-  <canvas id="prism" aria-hidden="true"></canvas>
-  <div class="prism-fallback" aria-hidden="true"></div>
-  <div id="sparks" aria-hidden="true"></div>
+<div style="min-height: 100vh; background: radial-gradient(1200px 600px at 78% -6%, rgba(232,193,58,.20), transparent 60%), radial-gradient(900px 520px at 6% 12%, rgba(61,143,224,.12), transparent 60%), radial-gradient(900px 600px at 92% 46%, rgba(224,81,127,.08), transparent 60%), #f6f4ef; color: #14202b; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 19px; line-height: 1.6">
 
-  <a class="skip" href="#main">Skip to content</a>
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #14202b">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4 L32 30 H4 Z" fill="none" stroke="#14202b" stroke-width="2.4" stroke-linejoin="round"></path><path d="M2 20 L14 20" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"></path><path d="M22 18 L34 13" stroke="#e0517f" stroke-width="2" stroke-linecap="round"></path><path d="M22 20 L34 20" stroke="#3fb98a" stroke-width="2" stroke-linecap="round"></path><path d="M22 22 L34 27" stroke="#3d8fe0" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.03em">LuminAAC</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; font-weight: 600">
+<a href="#how" style="color: #14202b; text-decoration: none; padding: 10px 0">How it learns</a>
+<a href="/website/technology.html" style="color: #14202b; text-decoration: none; padding: 10px 0">Technology</a>
+<a href="#families" style="color: #14202b; text-decoration: none; padding: 10px 0">For families</a>
+<a href="#trust" style="color: #14202b; text-decoration: none; padding: 10px 0">Safety and privacy</a>
+<a href="#pros" style="color: #14202b; text-decoration: none; padding: 10px 0">Clinics and schools</a>
+<a href="#story" style="color: #14202b; text-decoration: none; padding: 10px 0">Our story</a>
+</nav>
+<a class="btn" href="https://luminaac.app" style="background: #14202b; color: #f6f4ef; text-decoration: none; font-weight: 800; font-size: 16px; padding: 12px 22px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Open the app</a>
+</header>
 
-  <header class="top" id="top">
-    <a class="brand" href="#hero" aria-label="LuminAAC, back to the top">
-      <img src="/brand/logo-mark.svg" alt="" width="36" height="36" /><span>LuminAAC</span>
-    </a>
-    <nav class="nav" aria-label="Site">
-      <a href="#see">See it speak</a>
-      <a href="#new">What's new</a>
-      <a href="#why">Why it's free</a>
-      <a href="#story">Our story</a>
-      <a href="#resources">Guides</a>
-    </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="Speak words when you tap the light">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
-        <span class="sr">Speak words when I tap the light</span>
-      </button>
-      <button class="icon-btn" id="stillBtn" type="button" aria-pressed="false" title="Still mode: stop the motion">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-        <span class="sr">Still mode</span>
-      </button>
-      <a class="btn btn-primary sm" href="#get">Get it free</a>
-    </div>
-  </header>
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 10px; color: #5a34b8; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><span class="edge" style="width: 28px; border-radius: 2px"></span>Free for families, forever</div>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em">No one should have to pay to be <span class="fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 92px; letter-spacing: -0.01em">heard.</span></h1>
+<p style="margin: 0; max-width: 560px; color: #3c4955; font-size: 21px">LuminAAC is a free talker for nonverbal people. It learns their hums, looks and gestures from the people who love them, and turns those signals into words they can say on their own.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn" href="https://luminaac.app" style="background: #14202b; color: #f6f4ef; text-decoration: none; font-weight: 800; padding: 16px 28px; border-radius: 999px; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center">Open the app. It's free.</a>
+<a class="glass" href="#how" style="color: #14202b; text-decoration: none; font-weight: 800; padding: 16px 28px; border-radius: 999px; border: 2px solid #14202b; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center">See how it learns</a>
+</div>
+<p style="margin: 0; font-size: 16px; color: #3c4955">No card. No forms. No trial. Works offline in your browser.</p>
+</div>
 
-  <main id="main" tabindex="-1">
-    <!-- 1 · Hero: white light in, a voice out -->
-    <section class="hero" id="hero" data-hue="0.05" data-light="0.18,0.08" aria-labelledby="h-hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow reveal">AAC for nonverbal people · Free for families, forever</p>
-          <h1 id="h-hero" class="display hero-title"><span class="line">No one should</span> <span class="line">have to pay</span> <span class="line">to be <em class="lit-word">heard.</em></span></h1>
-          <p class="lead reveal">LuminAAC gives a voice to people who can't speak yet, and a bridge to the families and caregivers who love them. The full app. Free. Forever.</p>
-          <p class="actions reveal">
-            <a class="btn btn-primary" href="#get">Get LuminAAC free</a>
-            <a class="btn btn-glass" href="#see">Watch it speak</a>
-          </p>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg class="hero-prism" viewBox="0 0 520 520">
-            <defs>
-              <linearGradient id="beamW" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" stop-opacity=".95" /></linearGradient>
-              <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85" /><stop offset=".5" stop-color="#e9f1ff" stop-opacity=".35" /><stop offset="1" stop-color="#fff4e6" stop-opacity=".7" /></linearGradient>
-              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
-            </defs>
-            <path class="beam-in" d="M0 300 L238 262" stroke="url(#beamW)" stroke-width="12" stroke-linecap="round" filter="url(#soft)" />
-            <g class="rays">
-              <path d="M300 250 L520 150" stroke="#e0517f" /><path d="M300 254 L520 205" stroke="#ee8b2c" /><path d="M300 258 L520 258" stroke="#e8c13a" />
-              <path d="M300 262 L520 310" stroke="#3fb98a" /><path d="M300 266 L520 362" stroke="#3d8fe0" /><path d="M300 270 L520 414" stroke="#8b6fe0" />
-            </g>
-            <g class="prism-body">
-              <path d="M262 120 L380 340 L144 340 Z" fill="url(#glassG)" stroke="#ffffff" stroke-width="2.5" />
-              <path d="M262 120 L380 340 L144 340 Z" fill="none" stroke="#9fb4d8" stroke-opacity=".55" stroke-width="1" />
-              <path d="M262 132 L300 204" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9" />
-            </g>
-          </svg>
-          <ul class="hero-words">
-            <li data-c="people">I</li><li data-c="action">want</li><li data-c="little">to</li><li data-c="action">be</li><li data-c="describe">heard</li>
-          </ul>
-        </div>
-      </div>
-      <p class="tap-hint reveal" aria-hidden="true"><span class="dot"></span> Tap the light. It speaks.</p>
-      <a class="scroll-cue" href="#manifesto" aria-label="Scroll to the story"><span></span></a>
-    </section>
+<figure class="glass" aria-label="A sentence being built on the LuminAAC talker" style="flex: 1 1 420px; min-width: 0; margin: 0; border-radius: 28px; border: 1px solid #ffffff; box-shadow: 0 30px 80px -30px rgba(20,32,43,.28); overflow: hidden">
+<div class="edge"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #14202b; border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 800; font-size: 26px; color: #c8d3dc">
+<span>I</span><span>want</span><span>to</span><span>go</span><span style="background: #f2b33d; color: #1c2630; padding: 2px 12px; border-radius: 10px">outside</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div style="background: #fbf1cc; border-radius: 14px; border-bottom: 6px solid #a78000; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">I</div>
+<div style="background: #dcefe1; border-radius: 14px; border-bottom: 6px solid #2f8a4c; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">want</div>
+<div style="background: #dcefe1; border-radius: 14px; border-bottom: 6px solid #2f8a4c; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">go</div>
+<div style="background: #f5dbe8; border-radius: 14px; border-bottom: 6px solid #b84a80; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">more</div>
+<div style="background: #dbe7f5; border-radius: 14px; border-bottom: 6px solid #2f6fb3; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">big</div>
+<div style="background: #fae3cf; border-radius: 14px; border-bottom: 6px solid #c7651c; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">outside</div>
+<div style="background: #e6ddf3; border-radius: 14px; border-bottom: 6px solid #6e4fae; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">where</div>
+<div style="background: #f6d9d6; border-radius: 14px; border-bottom: 6px solid #b8372f; min-height: 84px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 800; font-size: 18px; color: #1c2630">stop</div>
+</div>
+<figcaption style="font-size: 15px; color: #3c4955; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span>Same place, every time. Colour is grammar.</span><span style="color: #5a34b8; font-weight: 600">My Voice</span></figcaption>
+</div>
+</figure>
+</section>
 
-    <!-- 2 · Manifesto: the words catch the light one by one -->
-    <section class="manifesto" id="manifesto" data-hue="0.62" data-light="0.5,0.05" aria-label="What we believe">
-      <div class="wrap">
-        <div class="scrub-track"><p class="scrub display">Somewhere right now, someone knows exactly what they want to say. Too often, the words they need are kept in a box, behind a price tag or a subscription.</p></div>
-        <p class="manifesto-end display reveal">A voice is a right, <br /><em class="lit-word">not a subscription.</em></p>
-      </div>
-    </section>
+<section id="families" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px">
+<div class="glass" style="border-radius: 28px; border: 1px solid #ffffff; box-shadow: 0 30px 80px -40px rgba(20,32,43,.25); overflow: hidden">
+<div class="edge"></div>
+<div style="padding: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 260px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 200px; line-height: .9" class="fill">$0.</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -0.035em">A voice is a right, not a subscription.</h2>
+<p style="margin: 0; color: #3c4955">That isn't a launch offer. It's the point. Every family gets all of it: the talker, the caregiver Bridge, every voice, sync across your devices, live alerts, encrypted backup and your whole care circle.</p>
+<p style="margin: 0; color: #3c4955">Schools and clinics that want professional tools help keep it free for everyone else.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- 3 · The prism: other apps keep a voice in a box; we let the light through -->
-    <section class="why" id="why" data-hue="0.3" data-light="0.08,0.4" aria-labelledby="h-why">
-      <div class="why-pin">
-        <div class="wrap why-grid">
-          <div class="why-copy glass">
-            <p class="eyebrow">The difference</p>
-            <h2 id="h-why" class="display h2"><span class="swap swap-a">Other apps keep a voice in a box.</span><span class="swap swap-b" aria-hidden="true">We let the light through.</span></h2>
-            <p class="body">Most AAC apps cost hundreds of dollars, or charge every month. When the payments stop, the voice can stop too.</p>
-            <p class="body">LuminAAC has no paywall, no trial that runs out, no ads and no premium tier for families. Schools and clinics that want professional tools help keep it free for everyone else.</p>
-          </div>
-          <div class="why-stage" aria-hidden="true">
-            <svg class="why-svg" viewBox="0 0 600 460">
-              <defs>
-                <linearGradient id="beam2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" /></linearGradient>
-                <linearGradient id="glass2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9" /><stop offset=".55" stop-color="#e6efff" stop-opacity=".35" /><stop offset="1" stop-color="#fff2e2" stop-opacity=".75" /></linearGradient>
-                <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
-              </defs>
-              <g class="box-lock">
-                <rect x="40" y="170" width="170" height="150" rx="14" fill="#dfe5ec" stroke="#8a97a6" stroke-width="2" />
-                <path d="M100 200 v-22 a25 25 0 0 1 50 0 v22" fill="none" stroke="#6b7886" stroke-width="7" stroke-linecap="round" />
-                <text x="125" y="268" text-anchor="middle" font-size="22" font-weight="800" fill="#55636f">$ / month</text>
-              </g>
-              <path class="beam2" d="M0 250 L262 236" stroke="url(#beam2)" stroke-width="14" stroke-linecap="round" filter="url(#soft2)" />
-              <g class="fan">
-                <path d="M330 228 L600 80" stroke="#e0517f" /><path d="M330 232 L600 150" stroke="#ee8b2c" /><path d="M330 236 L600 222" stroke="#e8c13a" />
-                <path d="M330 240 L600 294" stroke="#3fb98a" /><path d="M330 244 L600 366" stroke="#3d8fe0" /><path d="M330 248 L600 438" stroke="#8b6fe0" />
-              </g>
-              <path class="glass" d="M300 110 L386 330 L214 330 Z" fill="url(#glass2)" stroke="#fff" stroke-width="3" />
-            </svg>
-            <div class="freed">
-              <span class="ftile" data-c="people">I</span><span class="ftile" data-c="action">want</span><span class="ftile" data-c="little">to</span><span class="ftile" data-c="action">be</span><span class="ftile" data-c="describe">heard</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 10px; color: #5a34b8; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><span class="edge" style="width: 28px; border-radius: 2px"></span>How it learns</div>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.04; letter-spacing: -0.035em">Finally, technology that <span class="fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 66px">sees</span> what you see.</h2>
+<p style="margin: 0; color: #3c4955">A hum can mean more. A look toward the door can mean I want to go out. You already know. LuminAAC helps your child say it.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<article class="glass" style="border-radius: 28px; border: 1px solid #ffffff; overflow: hidden; box-shadow: 0 20px 60px -36px rgba(20,32,43,.3)"><div class="edge"></div><div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; color: #5a34b8">01</div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">Keep that moment</h3>
+<p style="margin: 0; color: #3c4955; font-size: 18px">Something just happened. One tap keeps the last 15 seconds. Camera and microphone stay off until you turn them on.</p>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: #ff9800"></span><span style="font-size: 15px; color: #3c4955">Moment kept, 4:12 pm, kitchen</span></div>
+</div></article>
+<article class="glass" style="border-radius: 28px; border: 1px solid #ffffff; overflow: hidden; box-shadow: 0 20px 60px -36px rgba(20,32,43,.3)"><div class="edge"></div><div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; color: #5a34b8">02</div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">What did that mean?</h3>
+<p style="margin: 0; color: #3c4955; font-size: 18px">Say it in your own words. You are their best translator, and LuminAAC learns from you.</p>
+<div style="background: #e3f0fc; color: #14202b; border-radius: 999px; padding: 12px 18px; font-size: 16px; font-weight: 600; align-self: flex-start; margin-top: 8px">“That hum means he wants more.”</div>
+</div></article>
+<article class="glass" style="border-radius: 28px; border: 1px solid #ffffff; overflow: hidden; box-shadow: 0 20px 60px -36px rgba(20,32,43,.3)"><div class="edge"></div><div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; color: #5a34b8">03</div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">Their word, on their talker</h3>
+<p style="margin: 0; color: #3c4955; font-size: 18px">My Voice starts suggesting the word in its own Next row. The grid never moves, so motor memory stays put.</p>
+<div style="display: flex; gap: 8px; margin-top: 8px"><span style="background: #f5dbe8; border-bottom: 6px solid #b84a80; border-radius: 14px; padding: 10px 16px; font-weight: 800; font-size: 18px; color: #1c2630">more</span><span style="background: #dcefe1; border-bottom: 6px solid #2f8a4c; border-radius: 14px; padding: 10px 16px; font-weight: 800; font-size: 18px; color: #1c2630">eat</span></div>
+</div></article>
+</div>
+</section>
 
-    <!-- 4 · Story -->
-    <section class="story" id="story" data-hue="0.08" data-light="0.85,0.3" aria-labelledby="h-story">
-      <div class="wrap story-grid">
-        <div class="story-light" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <div class="story-copy glass">
-          <p class="eyebrow reveal">Why LuminAAC exists</p>
-          <h2 id="h-story" class="display h2 reveal">Built by a dad who refused to accept it.</h2>
-          <p class="body reveal">I'm a single dad. My son is nonverbal. Not yet verbal, I like to say. When we went looking for a voice for him, we found two kinds: ones that boxed him into someone else's idea of what he should say, and ones that locked his words behind a subscription.</p>
-          <p class="body reveal">But he was already talking. Every parent of a nonverbal child knows this. It's in a sound, a look, a change in breathing, a hand that reaches. I could understand him. The trouble was that the understanding lived in my head, and when he was with a teacher, a sitter or a new therapist, it stayed behind with me.</p>
-          <p class="body reveal">I couldn't accept either kind of app. So I built the one I wish we'd been handed: one that learns how he already communicates from the people who know him best, turns it into words everyone can understand, keeps those words on our own devices, and never asks for a credit card.</p>
-          <p class="body reveal">And I made one promise I won't break. LuminAAC stays free for every family. Not a trial, not a starter tier. I built it with love for my son, and for every family still waiting to be understood.</p>
-          <blockquote class="pull reveal"><p class="display">“No one should have to pay for their voice to be heard.”</p><footer>The founder of LuminAAC, and a dad</footer></blockquote>
-        </div>
-      </div>
-    </section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 460px; min-width: 0; border-radius: 28px; background: #14202b; color: #f6f4ef; padding: 48px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #e8c13a">My Voice</div>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.03em">For the person who talks.</h3>
+<p style="margin: 0; color: #c8d3dc">Talk, Calm, My day and Play. Core words that stay put, a calm room that drains colour when things get loud, and quick phrases like “Wait, I'm still talking.”</p>
+</div>
+<div class="glass" style="flex: 1 1 460px; min-width: 0; border-radius: 28px; border: 1px solid #ffffff; padding: 48px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 60px -36px rgba(20,32,43,.3)">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5a34b8">The Bridge</div>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.03em">For everyone who listens.</h3>
+<p style="margin: 0; color: #3c4955">Parents, teachers and therapists in one circle. Catch moments, see what's been learned, chat as a team and print a summary for the next appointment.</p>
+</div>
+</section>
 
-    <!-- 5 · Spectrum of differences -->
-    <section class="diff" id="different" data-hue="0.45" data-light="0.5,0.95" aria-labelledby="h-diff">
-      <div class="wrap">
-        <p class="eyebrow reveal">What makes it different</p>
-        <h2 id="h-diff" class="display h2 reveal">Finally, technology that <em class="lit-word">sees what you see.</em></h2>
-        <p class="body intro reveal">You already understand them: the hum, the look toward the door, the way their hands move. LuminAAC learns that language from you, so everyone else can understand it too. Built around the person, not the price.</p>
-        <div class="spectrum" id="spectrum">
-          <div class="s-band" aria-hidden="true"></div>
-          <div class="s-nodes" role="tablist" aria-label="What makes LuminAAC different"></div>
-          <div class="s-panel glass" id="sPanel" role="tabpanel" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
+<section id="trust" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 10px; color: #5a34b8; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><span class="edge" style="width: 28px; border-radius: 2px"></span>Promises we keep</div>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.04; letter-spacing: -0.035em">Calm. Private. <span class="fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 66px">Yours.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<div style="border-top: 3px solid #14202b; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Same place, every time</h3><p style="margin: 0; color: #3c4955; font-size: 17px">Core words never move, reorder or resize. Hands learn where words live.</p></div>
+<div style="border-top: 3px solid #14202b; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Calm by default</h3><p style="margin: 0; color: #3c4955; font-size: 17px">No idle motion and no busy patterns behind words. Still mode turns every animation off.</p></div>
+<div style="border-top: 3px solid #14202b; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Private by default</h3><p style="margin: 0; color: #3c4955; font-size: 17px">Words and recordings stay on your devices. Nothing leaves unless you choose to sync.</p></div>
+<div style="border-top: 3px solid #14202b; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 22px; font-weight: 800">Safety that helps</h3><p style="margin: 0; color: #3c4955; font-size: 17px">Safe zones, water danger alerts and a Take me home button help a watching adult. They never replace one.</p></div>
+</div>
+</section>
 
-    <!-- 6 · Walkthroughs -->
-    <section class="see" id="see" data-hue="0.58" data-light="0.9,0.1" aria-labelledby="h-see">
-      <div class="wrap">
-        <p class="eyebrow reveal">See it speak</p>
-        <h2 id="h-see" class="display h2 reveal">Five places, one voice.</h2>
-        <p class="body intro reveal">These are real recordings of LuminAAC on a tablet. Nothing is staged.</p>
-      </div>
-      <div class="see-pin">
-        <div class="wrap see-grid">
-          <div class="see-stage">
-          <ol class="chapters" id="chapters">
-            <li class="chapter is-on" data-vid="talk"><button type="button"><span class="ch-n">01</span><span class="ch-t">Talk</span></button><div class="ch-body"><h3 class="display">Tap, and it speaks.</h3><p>Colour-coded words that stay in the same place, so hands learn where they live. Build a sentence and say it out loud.</p></div></li>
-            <li class="chapter" data-vid="calm"><button type="button"><span class="ch-n">02</span><span class="ch-t">Calm</span></button><div class="ch-body"><h3 class="display">A place to breathe.</h3><p>Show how big a feeling is, ask for what helps, breathe with a slow light, and turn on gentle offline ocean or rain sounds that automatically quiet down the moment they speak.</p></div></li>
-            <li class="chapter" data-vid="day"><button type="button"><span class="ch-n">03</span><span class="ch-t">My day</span></button><div class="ch-body"><h3 class="display">Know what comes next.</h3><p>Visual plans for the store, the doctor and the morning. Tick off each step and say what you need along the way.</p></div></li>
-            <li class="chapter" data-vid="play"><button type="button"><span class="ch-n">04</span><span class="ch-t">Play</span></button><div class="ch-body"><h3 class="display">Learning that feels like play.</h3><p>Stories and twenty games. In Lantern Sky, every word floats up as a lantern.</p></div></li>
-            <li class="chapter" data-vid="bridge"><button type="button"><span class="ch-n">05</span><span class="ch-t">The Bridge</span></button><div class="ch-body"><h3 class="display">For everyone who listens.</h3><p>Caregivers catch the moments that matter, learn which sounds mean what, and share it with the whole circle.</p></div></li>
-          </ol>
-          <figure class="device">
-            <div class="device-frame">
-              <div class="screen">
-                <video id="seeVideo" muted playsinline loop preload="metadata" poster="/website/media/talk.jpg" aria-label="Walkthrough of LuminAAC: Talk">
-                  <source src="/website/media/talk.mp4" type="video/mp4" />
-                  <source src="/website/media/talk.webm" type="video/webm" />
-                </video>
-                <button class="play-btn" id="playBtn" type="button" hidden aria-label="Play the walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></button>
-              </div>
-            </div>
-            <figcaption><span id="seeCap">Talk</span> · recorded in the app</figcaption>
-          </figure>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="story" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; color: #5a34b8; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase"><span class="edge" style="width: 28px; border-radius: 2px"></span>Our story</div>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 48px; line-height: 1.05; letter-spacing: -0.035em">It started with a dad who was <span class="fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 58px">listening.</span></h2>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; font-size: 21px">
+<p style="margin: 0">My son has always had plenty to say. A hum for more. A look at the door. A flap of the hands when he's done.</p>
+<p style="margin: 0; color: #3c4955">The talkers on offer cost hundreds of dollars and started from a box of someone else's symbols. None of them learned from the people who already understood him.</p>
+<p style="margin: 0; color: #3c4955">So I built one that does, and I made it free. No family should have to choose between rent and their child's words.</p>
+<p style="margin: 0; font-size: 16px; color: #3c4955">— A single dad, founder of LuminAAC</p>
+</div>
+</section>
 
-    <!-- 6b · What's new -->
-    <section class="new" id="new" data-hue="0.55" data-light="0.85,0.1" aria-labelledby="h-new">
-      <div class="wrap">
-        <p class="eyebrow reveal">New in v0.21 · November 2026</p>
-        <h2 id="h-new" class="display h2 reveal">More ways to be heard — with verifiable offline privacy.</h2>
-        <p class="body intro reveal">Built with speech therapists' tools and sovereign-AI privacy research in mind, and still free. Everything runs right on your device, with zero cloud PII and cryptographic verification built in.</p>
-        <ul class="new-grid">
-          <li class="new-card glass">
-            <img src="/website/media/new-modeling.jpg" alt="The word board with three buttons ringed in gold and numbered 1, 2 and 3, and a banner reading Modeling, these presses aren't counted as the child's." width="960" height="600" loading="lazy" decoding="async" />
-            <div class="new-text"><p class="new-tag">For the people who listen</p><h3 class="new-title display">Show how to say it.</h3><p>Press their buttons as you talk, so they see where words live. Your presses leave a numbered trail and are kept apart from theirs.</p></div>
-          </li>
-          <li class="new-card glass">
-            <img src="/website/media/new-scripts.jpg" alt="A Scripts tab with whole-phrase buttons: to infinity and beyond, let's go to the park, ready set go." width="960" height="600" loading="lazy" decoding="async" />
-            <div class="new-text"><p class="new-tag">For gestalt language learners</p><h3 class="new-title display">Whole phrases, their way.</h3><p>Add the phrases they already love, from shows, songs or people. Say them whole, or split them into parts to mix with other words.</p></div>
-          </li>
-          <li class="new-card glass">
-            <img src="/website/media/new-body.jpg" alt="A body outline with the tummy highlighted, feelings such as sharp and itchy, and a button that says My tummy feels sharp." width="960" height="600" loading="lazy" decoding="async" />
-            <div class="new-text"><p class="new-tag">In Calm</p><h3 class="new-title display">Something hurts — and sounds that soothe.</h3><p>Press where it hurts and how it feels, then switch on offline ocean, rain, stream or soft-hum audio paced to their breath — capped at a gentle volume that automatically ducks whenever they speak.</p></div>
-          </li>
-          <li class="new-card glass">
-            <img src="/website/media/new-choice.jpg" alt="A choice board titled What snack? with big apple, cheese and pretzels buttons; apple is chosen." width="960" height="600" loading="lazy" decoding="async" />
-            <div class="new-text"><p class="new-tag">In My day</p><h3 class="new-title display">Choices and routines.</h3><p>Two to eight big pictures to choose from, made in the Bridge. Routines you write show up with Now and Then.</p></div>
-          </li>
-          <li class="new-card glass">
-            <img src="/website/media/new-helper.jpg" alt="The message want drink with a panel offering I want drink, I want drink please and Can I have drink?" width="960" height="600" loading="lazy" decoding="async" />
-            <div class="new-text"><p class="new-tag">Optional</p><h3 class="new-title display">Say it in a full sentence.</h3><p>Turn it on and ✨ offers fuller sentences, checked to keep their exact words and meaning. Their own words always come first.</p></div>
-          </li>
-          <li class="new-card glass">
-            <img src="/website/media/new-report.jpg" alt="A communication report marked Draft, caregiver or SLP review required, with a table of what messages were for." width="960" height="600" loading="lazy" decoding="async" />
-            <div class="new-text"><p class="new-tag">For therapists and families</p><h3 class="new-title display">A report you can check.</h3><p>What messages were for, sentence length and how much they said on their own. Every figure shows its source, and any reading can be corrected.</p></div>
-          </li>
-        </ul>
-        <ul class="new-also reveal" aria-label="Also new">
-          <li><b>Verifiable offline models &amp; transparency logs.</b> Import MASTERNEX.os offline edge bundles in The Bridge and verify their 4-bit TurboQuant manifests and C2SP witness checkpoints locally with WebCrypto — zero cloud PII.</li>
-          <li><b>PRINCE v2 private shared learning.</b> Opt-in federated learning now pairs 4-bit TurboQuant (R·S·R + Lloyd-Max) compression with Smoothed Weiszfeld Geometric Median aggregation and strict differential privacy budgets, so bad updates can't skew suggestions and raw words never leave your device.</li>
-          <li><b>Find a word &amp; steadier hands.</b> Type any word to open the folder it lives in, turn on hold-to-choose and repeat-tap filtering, and use switch scanning that reaches every button — all passing automated WCAG AA/AAA contrast checks.</li>
-        </ul>
-      </div>
-    </section>
+<section id="pros" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px">
+<div class="glass" style="border-radius: 28px; border: 1px solid #ffffff; padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; box-shadow: 0 20px 60px -36px rgba(20,32,43,.3)">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5a34b8">For clinics and schools</div>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; line-height: 1.1; letter-spacing: -0.03em">Professional tools that keep it free for families.</h2>
+<p style="margin: 0; color: #3c4955; font-size: 18px">Caseload dashboards, draft progress reports for review, goal tracking, teacher views, IEP-ready exports and SSO. Open Board Format import and export.</p>
+</div>
+<a class="glass" href="/website/docs/luminaac-clinician-brief.pdf" style="color: #14202b; text-decoration: none; font-weight: 800; padding: 16px 28px; border-radius: 999px; border: 2px solid #14202b; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center">Read the clinician brief</a>
+</div>
+</section>
 
-    <!-- 7 · Pledge -->
-    <section class="pledge" id="pledge" data-hue="0.12" data-light="0.5,0.2" aria-labelledby="h-pledge">
-      <div class="wrap pledge-in">
-        <p class="eyebrow reveal">What it costs to be heard</p>
-        <h2 id="h-pledge" class="zero spectral" aria-label="Zero dollars"><span class="cur">$</span><span class="num">0</span></h2>
-        <p class="per" aria-live="polite"><span id="per">per month</span></p>
-        <p class="lead reveal">Free for nonverbal people, their families and caregivers. The full app, forever. That isn't a launch offer. It's the point.</p>
-        <p class="small reveal">And it's open source under the MIT licence, so no one can ever take it away.</p>
-      </div>
-    </section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em; max-width: 900px">Their words are already here. Let's <span class="fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 76px">catch</span> them.</h2>
+<a class="btn" href="https://luminaac.app" style="background: #14202b; color: #f6f4ef; text-decoration: none; font-weight: 800; padding: 18px 32px; border-radius: 999px; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center">Open the app. It's free.</a>
+</section>
 
-    <!-- 8 · Get it -->
-    <section class="get" id="get" data-hue="0.35" data-light="0.15,0.1" aria-labelledby="h-get">
-      <div class="wrap">
-        <p class="eyebrow reveal">Get LuminAAC</p>
-        <h2 id="h-get" class="display h2 reveal">Free on the devices you already have.</h2>
-        <div class="get-grid">
-          <article class="get-card primary glass">
-            <svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
-            <h3>Open it in your browser</h3>
-            <p>Works on iPad, Android tablets, Chromebooks, phones and computers at <strong>luminaac.app</strong>. Nothing to sign up for.</p>
-            <a class="btn btn-primary" href="https://luminaac.app/">Open My Voice</a>
-          </article>
-          <article class="get-card glass">
-            <svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M12 7v7M9 11l3 3 3-3" /></svg>
-            <h3>Add it to your home screen</h3>
-            <p>It opens like an app and keeps working with no internet.</p>
-            <a class="btn btn-glass" href="https://luminaac.app/">Go to luminaac.app</a>
-            <details class="how">
-              <summary>How to install</summary>
-              <p><strong>iPad and iPhone:</strong> open luminaac.app in Safari, tap Share, then Add to Home Screen.</p>
-              <p><strong>Android and Chromebook:</strong> open luminaac.app in Chrome, open the menu, then Install app.</p>
-            </details>
-          </article>
-          <article class="get-card glass">
-            <svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5" /><path d="M5 19h14" /></svg>
-            <h3>App Store and Google Play</h3>
-            <p>Native apps are on the way. They'll be free too.</p>
-            <span class="pill">Coming soon</span>
-          </article>
-        </div>
-        <p class="get-more reveal">For caregivers: <a href="https://luminaac.app/bridge.html">open the Bridge</a> · <a href="https://luminaac.app/guide.html">read the guide</a> · <a href="https://github.com/marcusdax/luminaac-ultimate">see the code</a></p>
-      </div>
-    </section>
-    <!-- 9 · Guides to download -->
-    <section class="resources" id="resources" data-hue="0.7" data-light="0.9,0.15" aria-labelledby="h-res">
-      <div class="wrap">
-        <p class="eyebrow reveal">Take it with you</p>
-        <h2 id="h-res" class="display h2 reveal">Guides to print, share and bring to the meeting.</h2>
-        <ul class="res-grid" role="list">
-          <li class="res-card">
-            <a class="res-link glass" href="/website/docs/luminaac-brochure.pdf" type="application/pdf" target="_blank" rel="noopener">
-              <span class="res-cover"><img src="/website/docs/luminaac-brochure-cover.jpg" alt="" width="510" height="660" loading="lazy" decoding="async" /></span>
-              <span class="res-kind">Brochure · families, schools and clinics</span>
-              <span class="res-title">What LuminAAC is, in six pages</span>
-              <span class="res-desc">A short overview to hand to a teacher, a therapist or anyone new to LuminAAC.</span>
-              <span class="res-meta">PDF · 6 pages · 3.1 MB <span class="res-go" aria-hidden="true">Open →</span></span>
-            </a>
-          </li>
-          <li class="res-card">
-            <a class="res-link glass" href="/website/docs/luminaac-user-guide.pdf" type="application/pdf" target="_blank" rel="noopener">
-              <span class="res-cover"><img src="/website/docs/luminaac-user-guide-cover.jpg" alt="" width="510" height="660" loading="lazy" decoding="async" /></span>
-              <span class="res-kind">User guide · families, schools and clinics</span>
-              <span class="res-title">How My Voice and the Bridge work together</span>
-              <span class="res-desc">Setup, care-circle handoffs, safe places, play and the optional Potty Path, step by step.</span>
-              <span class="res-meta">PDF · 11 pages · 3.8 MB <span class="res-go" aria-hidden="true">Open →</span></span>
-            </a>
-          </li>
-          <li class="res-card">
-            <a class="res-link glass" href="/website/docs/luminaac-clinician-brief.pdf" type="application/pdf" target="_blank" rel="noopener">
-              <span class="res-cover"><img src="/website/docs/luminaac-clinician-brief-cover.jpg" alt="" width="510" height="660" loading="lazy" decoding="async" /></span>
-              <span class="res-kind">Clinician brief · SLPs, OTs and school teams</span>
-              <span class="res-title">The research behind the design</span>
-              <span class="res-desc">The studies that shaped LuminAAC, how its logic works, and what has and hasn't been validated.</span>
-              <span class="res-meta">PDF · 9 pages · 0.9 MB <span class="res-go" aria-hidden="true">Open →</span></span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <p class="brand"><img src="/brand/logo-mark.svg" alt="" width="28" height="28" /><span>LuminAAC</span></p>
-      <p class="foot-line display">No one should have to pay to be heard.</p>
-      <p class="small">Free for families, forever · Open source (MIT) · Words stay on your devices unless you choose to sync</p>
-    </div>
-  </footer>
-
-  <script src="/website/vendor/gsap.min.js" defer></script>
-  <script src="/website/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/website/vendor/lenis.min.js" defer></script>
-  <script src="/website/prism.js" defer></script>
-  <script src="/website/site.js" defer></script>
+<footer style="border-top: 1px solid rgba(20,32,43,.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 15px; color: #3c4955">
+<span>LuminAAC · luminaac.org · luminaac.app</span>
+<span><a href="/website/technology.html" style="color: #14202b">Technology</a> · <a href="/website/get.html" style="color: #14202b">Get the app</a> · <a href="/website/docs/luminaac-user-guide.pdf" style="color: #14202b">User guide</a> · <a href="/website/docs/luminaac-brochure.pdf" style="color: #14202b">Brochure</a></span>
+</div>
+</footer>
+</div>
 </body>
 </html>
