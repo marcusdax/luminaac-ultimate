@@ -24,6 +24,7 @@ import * as wp from "./webpush.js";
 import * as summary from "./summary.js";
 import { hookEvent, exitRule, calmCheck, foundView } from "../safety-core.js";
 import { verifyEdgeBundle } from "../edge-bundle.js";
+import { serveStatic } from "./static.js";
 
 const PORT = Number(process.env.PORT || 3001);
 const ORIGINS = (process.env.ALLOWED_ORIGINS || "*").split(",").map((s) => s.trim());
@@ -863,6 +864,8 @@ export async function handle(req, res) {
   cors(req, res);
   if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
   const url = new URL(req.url, "http://x");
+  // One-process hosting (Cloud Run, AI Studio): the same server also serves the app's pages and files.
+  if (!url.pathname.startsWith("/api/") && url.pathname !== "/api" && process.env.SERVE_STATIC !== "0") { serveStatic(req, res, url, store.DIR); return; }
   try { await route(req, res, url); }
   catch (e) { if (!res.headersSent) fail(res, e.status || 500, e.status ? e.message : "Server error", e.status ? undefined : e.message); }
 }

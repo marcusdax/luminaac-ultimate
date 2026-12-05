@@ -24,3 +24,6 @@ Thumbs.db
 native/www/
 native/android/
 native/ios/
+
+# Default data folder when the server runs from the repo root
+/data/
