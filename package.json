@@ -2,5 +2,12 @@
   "name": "luminaac-web",
   "private": true,
   "type": "module",
-  "description": "Static app plus the family server function in api/ (see backend/README.md)."
+  "description": "LuminAAC: My Voice, the Bridge and the family server. One Node process serves all of it (npm start); on Vercel, api/ wraps the same server.",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "for t in tests/*.test.mjs; do node \"$t\" || exit 1; done && cd backend && node test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
