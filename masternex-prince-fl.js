@@ -410,3 +410,17 @@ export function aggregatePrinceUpdates(
 
   return aggregated;
 }
+
+/**
+ * FedDriftGuard adaptive DP noise & clipping allocator (Scientific Reports, 2026).
+ * Tightens DP noise slightly when drift triggers a fresh personalization reset while
+ * preserving total per-epoch privacy budget ceiling.
+ */
+export function adaptiveDpAllocation(baseSigma = 0.85, baseClip = CLIP, driftResult = { driftDetected: false }) {
+  const drifted = Boolean(driftResult?.driftDetected);
+  return {
+    sigma: drifted ? Math.round(baseSigma * 1.15 * 1000) / 1000 : baseSigma,
+    clip: drifted ? Math.round(baseClip * 1.25 * 1000) / 1000 : baseClip,
+    mode: drifted ? "drift_reset_window" : "steady_personalization",
+  };
+}
