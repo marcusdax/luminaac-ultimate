@@ -47,30 +47,29 @@
   ],
   "redirects": [
     {
-      "source": "/welcome/",
-      "destination": "/website/",
+      "source": "/website",
+      "destination": "https://luminaac.org/",
+      "permanent": true
+    },
+    {
+      "source": "/website/:path*",
+      "destination": "https://luminaac.org/:path*",
       "permanent": true
     },
     {
       "source": "/welcome",
-      "destination": "/website/",
+      "destination": "https://luminaac.org/",
       "permanent": true
     },
     {
       "source": "/welcome/:path*",
-      "destination": "/website/:path*",
+      "destination": "https://luminaac.org/",
       "permanent": true
     },
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "luminaac.org"
-        }
-      ],
-      "destination": "/website/",
-      "permanent": false
+      "source": "/about.html",
+      "destination": "https://luminaac.org/about.html",
+      "permanent": true
     }
   ]
 }
